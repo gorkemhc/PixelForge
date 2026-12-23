@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>PixelForge codec self-test</title>
+</head>
+<body>
+  <pre id="result">Çalışıyor…</pre>
+  <script src="../assets/js/studio-v2.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      const output = document.getElementById("result");
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 48;
+        canvas.height = 32;
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#7c5cff";
+        context.fillRect(0, 0, 24, 32);
+        context.fillStyle = "#38d3ff";
+        context.fillRect(24, 0, 24, 32);
+
+        const gif = PixelForgeCore.canvasToGif(canvas);
+        const gifBytes = new Uint8Array(await gif.arrayBuffer());
+        const gifMagic = new TextDecoder().decode(gifBytes.slice(0, 6));
+        const gifImage = new Image();
+        const gifUrl = URL.createObjectURL(gif);
+        const gifDecoded = await new Promise(resolve => {
+          gifImage.onload = () => resolve(gifImage.width === 48 && gifImage.height === 32);
+          gifImage.onerror = () => resolve(false);
+          gifImage.src = gifUrl;
+        });
+        URL.revokeObjectURL(gifUrl);
+
+        const pdf = await PixelForgeCore.buildPdfFromCanvases([canvas, canvas]);
+        const pdfMagic = new TextDecoder().decode(new Uint8Array(await pdf.slice(0, 5).arrayBuffer()));
+        const zip = await PixelForgeCore.createZip([
+          { name: "one.gif", blob: gif },
+          { name: "two.pdf", blob: pdf }
+        ]);
+        const zipBytes = new Uint8Array(await zip.arrayBuffer());
+        const zipSignature = [...zipBytes.slice(0, 4)].map(value => value.toString(16).padStart(2, "0")).join("");
+
+        const result = {
+          gifMagic,
+          gifDecoded,
+          gifBytes: gif.size,
+          pdfMagic,
+          pdfBytes: pdf.size,
+          zipSignature,
+          zipBytes: zip.size,
+          passed: gifMagic === "GIF89a" && gifDecoded && pdfMagic === "%PDF-" && zipSignature === "504b0304"
+        };
+        output.textContent = JSON.stringify(result, null, 2);
+        document.body.dataset.passed = String(result.passed);
+      } catch (error) {
+        output.textContent = error.stack || error.message;
+        document.body.dataset.passed = "false";
+      }
+    });
+  </script>
+</body>
+</html>

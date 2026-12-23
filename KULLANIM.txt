@@ -1,0 +1,14 @@
+PIXELFORGE - KULLANIM
+=====================
+
+Önerilen yöntem:
+1. Node.js 18 veya daha yeni bir sürüm kurun.
+2. Proje klasöründe "npm start" komutunu çalıştırın.
+3. http://127.0.0.1:4173 adresini açın.
+
+Hızlı yöntem:
+1. PIXELFORGE-BASLAT.bat dosyasına çift tıklayın.
+2. Ana sayfadaki "Stüdyoyu aç" düğmesine basın.
+
+Görselleriniz bir sunucuya yüklenmez; işlemler tarayıcıda gerçekleşir.
+Pano erişimi ve en iyi format desteği için güncel Chrome veya Edge önerilir.

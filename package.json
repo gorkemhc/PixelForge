@@ -1,0 +1,16 @@
+{
+  "name": "pixelforge-studio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tarayıcıda yerel çalışan görsel dönüştürme ve düzenleme stüdyosu.",
+  "scripts": {
+    "start": "node tools/dev-server.mjs",
+    "lint": "node tools/check.mjs",
+    "test": "node --test tests/smoke.test.mjs",
+    "build": "node tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

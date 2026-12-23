@@ -1,0 +1,7 @@
+/* Küçük ekranlarda dekoratif katmanların sayfa genişliğini büyütmesini engeller. */
+.hero{overflow:hidden}
+.privacy-card,.privacy-visual{overflow:hidden}
+@media(max-width:720px){
+  .hero-glow{max-width:100vw}
+  .data-line{max-width:calc(100vw - 24px)}
+}
